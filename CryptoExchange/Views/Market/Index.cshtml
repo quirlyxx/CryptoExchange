@@ -1,0 +1,58 @@
+﻿@model IEnumerable<CoinViewModel>
+
+@{
+    ViewData["Title"] = "Ринок криптовалют";
+}
+
+<div class="container mt-4">
+    <h2 class="text-center mb-4">Ринок криптовалют (USD / UAH)</h2>
+
+    @if (ViewBag.UsdToUahRate != null)
+    {
+        <p class="text-muted text-center">
+            Курс USD/UAH (ПриватБанк): <strong>@(((decimal)ViewBag.UsdToUahRate).ToString("N2"))</strong> ₴
+        </p>
+    }
+
+    @if (ViewBag.ErrorMessage != null)
+    {
+        <div class="alert alert-danger">
+            @ViewBag.ErrorMessage
+        </div>
+    }
+
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead class="table-dark">
+                <tr>
+                    <th>#</th>
+                    <th>Назва</th>
+                    <th>Символ</th>
+                    <th>Ціна (USD)</th>
+                    <th>Ціна (UAH)</th>
+                    <th>Зміна (24г)</th>
+                    <th>Капіталізація</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var coin in Model)
+                {
+                    <tr>
+                        <td>@coin.MarketCapRank</td>
+                        <td>
+                            <img src="@coin.Image" alt="@coin.Name" style="width: 25px; margin-right: 10px;" />
+                            <strong>@coin.Name</strong>
+                        </td>
+                        <td>@coin.Symbol.ToUpper()</td>
+                        <td>$@coin.CurrentPrice.ToString("N2")</td>
+                        <td>@coin.CurrentPriceUah.ToString("N2") ₴</td>
+                        <td class="@(coin.PriceChangePercentage24h >= 0 ? "text-success" : "text-danger")">
+                            @coin.PriceChangePercentage24h.ToString("N2")%
+                        </td>
+                        <td>$@coin.MarketCap.ToString("N0")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
